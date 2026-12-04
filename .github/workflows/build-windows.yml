@@ -20,7 +20,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path build | Out-Null
           windres -Iresources resources/resources.rc -O coff -o build/resources.o
-          g++ -std=c++17 -O2 -Wall -Wextra -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -Iresources src/main.cpp build/resources.o -o MotivationScreenSaver.scr -municode -mwindows -static -static-libgcc -static-libstdc++ -lgdiplus -lcomctl32 -luser32 -lgdi32 -ladvapi32 -lshell32 -lole32
+          g++ -std=c++17 -O2 -Wall -Wextra -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -Iresources src/main.cpp build/resources.o -o MotivationScreenSaver.scr -s -municode -mwindows -static -static-libgcc -static-libstdc++ -lgdiplus -lcomctl32 -luser32 -lgdi32 -ladvapi32 -lshell32 -lole32
           Get-Item MotivationScreenSaver.scr | Select-Object Name, Length
 
       - name: Package ZIP

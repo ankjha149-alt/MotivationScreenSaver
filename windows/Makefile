@@ -1,7 +1,7 @@
-CXX      ?= x86_64-w64-mingw32-g++
-WINDRES  ?= x86_64-w64-mingw32-windres
+CXX      = x86_64-w64-mingw32-g++
+WINDRES  = x86_64-w64-mingw32-windres
 CXXFLAGS ?= -std=c++17 -O2 -Wall -Wextra -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -Iresources
-LDFLAGS  ?= -municode -mwindows -static -static-libgcc -static-libstdc++ -lgdiplus -lcomctl32 -luser32 -lgdi32 -ladvapi32 -lshell32 -lole32
+LDFLAGS  ?= -s -municode -mwindows -static -static-libgcc -static-libstdc++ -lgdiplus -lcomctl32 -luser32 -lgdi32 -ladvapi32 -lshell32 -lole32
 
 TARGET   := MotivationScreenSaver.scr
 RES_OBJ  := build/resources.o
