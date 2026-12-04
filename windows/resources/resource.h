@@ -1,0 +1,29 @@
+#pragma once
+
+#define IDR_QUOTES_TXT          101
+#define IDD_SETTINGS            200
+
+#define IDC_COMBO_FONT          1001
+#define IDC_CHECK_RANDOM_FONT   1002
+#define IDC_COMBO_TYPOGRAPHY    1003
+#define IDC_COMBO_BACKGROUND    1004
+#define IDC_COMBO_ALIGNMENT     1005
+#define IDC_SLIDER_INTERVAL     1006
+#define IDC_LABEL_INTERVAL      1007
+#define IDC_SLIDER_SCALE        1008
+#define IDC_LABEL_SCALE         1009
+#define IDC_CHECK_ORIGINAL      1010
+#define IDC_CHECK_MOVIE         1011
+#define IDC_CHECK_ANIME         1012
+#define IDC_CHECK_CUSTOM        1013
+#define IDC_CHECK_ATTRIBUTION   1014
+#define IDC_CHECK_SHUFFLE       1015
+#define IDC_CHECK_AVOID_REPEAT  1016
+#define IDC_CHECK_SKETCH        1017
+#define IDC_EDIT_CUSTOM_QUOTE   1018
+#define IDC_EDIT_CUSTOM_SOURCE  1019
+#define IDC_BTN_ADD_QUOTE       1020
+#define IDC_LIST_CUSTOM         1021
+#define IDC_BTN_DEL_QUOTE       1022
+#define IDC_BTN_RESET           1023
+#define IDC_LABEL_COUNT         1024

@@ -1,0 +1,84 @@
+#include <windows.h>
+#include "resource.h"
+
+IDR_QUOTES_TXT RCDATA "quotes.txt"
+
+IDD_SETTINGS DIALOGEX 0, 0, 340, 326
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Motivation ScreenSaver 2.5 — Options"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    GROUPBOX        "Appearance", -1, 10, 8, 320, 126
+    LTEXT           "Font:", -1, 20, 24, 52, 12
+    COMBOBOX        IDC_COMBO_FONT, 76, 21, 150, 140, CBS_DROPDOWNLIST | CBS_SORT | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "Auto-change font per quote", IDC_CHECK_RANDOM_FONT, 232, 23, 92, 12
+
+    LTEXT           "Typography:", -1, 20, 44, 52, 12
+    COMBOBOX        IDC_COMBO_TYPOGRAPHY, 76, 41, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Background:", -1, 184, 44, 48, 12
+    COMBOBOX        IDC_COMBO_BACKGROUND, 234, 41, 88, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Alignment:", -1, 20, 64, 52, 12
+    COMBOBOX        IDC_COMBO_ALIGNMENT, 76, 61, 100, 80, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    AUTOCHECKBOX    "Show line sketches", IDC_CHECK_SKETCH, 184, 63, 130, 12
+
+    LTEXT           "Interval:", -1, 20, 86, 52, 12
+    CONTROL         "", IDC_SLIDER_INTERVAL, "msctls_trackbar32", TBS_AUTOTICKS | WS_TABSTOP, 74, 82, 196, 18
+    LTEXT           "12 sec", IDC_LABEL_INTERVAL, 276, 86, 46, 12
+
+    LTEXT           "Text size:", -1, 20, 108, 52, 12
+    CONTROL         "", IDC_SLIDER_SCALE, "msctls_trackbar32", TBS_AUTOTICKS | WS_TABSTOP, 74, 104, 196, 18
+    LTEXT           "100%", IDC_LABEL_SCALE, 276, 108, 46, 12
+
+    GROUPBOX        "Quote Sources & Rotation", -1, 10, 140, 320, 62
+    AUTOCHECKBOX    "Original motivation", IDC_CHECK_ORIGINAL, 20, 155, 86, 12
+    AUTOCHECKBOX    "Movies", IDC_CHECK_MOVIE, 114, 155, 50, 12
+    AUTOCHECKBOX    "Anime", IDC_CHECK_ANIME, 170, 155, 48, 12
+    AUTOCHECKBOX    "My custom quotes", IDC_CHECK_CUSTOM, 224, 155, 96, 12
+
+    AUTOCHECKBOX    "Show movie / anime attribution", IDC_CHECK_ATTRIBUTION, 20, 173, 124, 12
+    AUTOCHECKBOX    "Shuffle", IDC_CHECK_SHUFFLE, 150, 173, 46, 12
+    AUTOCHECKBOX    "Avoid recent repeats", IDC_CHECK_AVOID_REPEAT, 202, 173, 116, 12
+    LTEXT           "2,420 quotes in rotation", IDC_LABEL_COUNT, 20, 187, 290, 11
+
+    GROUPBOX        "My Custom Quotes", -1, 10, 208, 320, 90
+    EDITTEXT        IDC_EDIT_CUSTOM_QUOTE, 20, 222, 182, 14, ES_AUTOHSCROLL
+    EDITTEXT        IDC_EDIT_CUSTOM_SOURCE, 206, 222, 68, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "Add", IDC_BTN_ADD_QUOTE, 278, 221, 44, 15
+    LISTBOX         IDC_LIST_CUSTOM, 20, 240, 254, 50, LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Delete", IDC_BTN_DEL_QUOTE, 278, 240, 44, 15
+
+    PUSHBUTTON      "Reset Defaults", IDC_BTN_RESET, 10, 304, 72, 16
+    DEFPUSHBUTTON   "OK", IDOK, 226, 304, 50, 16
+    PUSHBUTTON      "Cancel", IDCANCEL, 280, 304, 50, 16
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 2,5,0,0
+ PRODUCTVERSION 2,5,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Ankit Kumar Jha"
+            VALUE "FileDescription", "Motivation ScreenSaver for Windows"
+            VALUE "FileVersion", "2.5.0.0"
+            VALUE "InternalName", "MotivationScreenSaver"
+            VALUE "OriginalFilename", "MotivationScreenSaver.scr"
+            VALUE "ProductName", "Motivation ScreenSaver"
+            VALUE "ProductVersion", "2.5"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

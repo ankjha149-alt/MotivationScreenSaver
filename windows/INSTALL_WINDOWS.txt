@@ -1,0 +1,15 @@
+Motivation ScreenSaver 2.5
+Windows 10 / 11 (64-bit)
+
+Install (easiest)
+1. Unzip this download.
+2. Right-click MotivationScreenSaver.scr and choose "Install".
+3. Windows will open Screen Saver Settings with Motivation ScreenSaver selected.
+4. Click "Settings..." to customize fonts, interval, background, quote sources, line sketches, and your own custom quotes.
+
+Alternative Install
+- Copy MotivationScreenSaver.scr into C:\Windows\System32, then open Settings > Personalization > Lock screen > Screen saver and choose MotivationScreenSaver.
+
+Quick Test
+- Double-click MotivationScreenSaver.scr to preview it fullscreen immediately (move the mouse or press any key to exit).
+- Right-click > Configure opens the Options window directly.

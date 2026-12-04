@@ -1,0 +1,38 @@
+name: Build Windows ScreenSaver
+
+on:
+  push:
+    paths:
+      - 'windows/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build MotivationScreenSaver.scr (MinGW-w64)
+        shell: pwsh
+        working-directory: windows
+        run: |
+          New-Item -ItemType Directory -Force -Path build | Out-Null
+          windres -Iresources resources/resources.rc -O coff -o build/resources.o
+          g++ -std=c++17 -O2 -Wall -Wextra -DUNICODE -D_UNICODE -D_WIN32_WINNT=0x0601 -DWINVER=0x0601 -Iresources src/main.cpp build/resources.o -o MotivationScreenSaver.scr -municode -mwindows -static -static-libgcc -static-libstdc++ -lgdiplus -lcomctl32 -luser32 -lgdi32 -ladvapi32 -lshell32 -lole32
+          Get-Item MotivationScreenSaver.scr | Select-Object Name, Length
+
+      - name: Package ZIP
+        shell: pwsh
+        working-directory: windows
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/MotivationScreenSaver-2.5-Windows-x64 | Out-Null
+          Copy-Item MotivationScreenSaver.scr, INSTALL_WINDOWS.txt dist/MotivationScreenSaver-2.5-Windows-x64/
+          Compress-Archive -Path dist/MotivationScreenSaver-2.5-Windows-x64 -DestinationPath MotivationScreenSaver-2.5-Windows-x64.zip -Force
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MotivationScreenSaver-2.5-Windows-x64
+          path: windows/MotivationScreenSaver-2.5-Windows-x64.zip
