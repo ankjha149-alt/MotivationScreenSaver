@@ -1,4 +1,4 @@
-name: Build Windows ScreenSaver
+name: Build & Publish Windows ScreenSaver
 
 on:
   push:
@@ -6,6 +6,9 @@ on:
       - 'windows/**'
       - '.github/workflows/build-windows.yml'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-windows:
@@ -36,3 +39,16 @@ jobs:
         with:
           name: MotivationScreenSaver-2.5-Windows-x64
           path: windows/MotivationScreenSaver-2.5-Windows-x64.zip
+
+      - name: Publish ZIP to GitHub Release
+        shell: pwsh
+        working-directory: windows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = gh release list --limit 1 --json tagName --jq '.[0].tagName'
+          if ($tag) {
+            gh release upload $tag MotivationScreenSaver-2.5-Windows-x64.zip --clobber
+          } else {
+            gh release create v2.5 MotivationScreenSaver-2.5-Windows-x64.zip --title "Motivation ScreenSaver 2.5" --notes "Available for macOS (Apple Silicon) and Windows 10/11 (64-bit)."
+          }

@@ -2,20 +2,17 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security updates are provided for the latest release of Motivation ScreenSaver on both macOS (Apple Silicon) and Windows (64-bit):
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| Version | Supported |
+| ------- | --------- |
+| 2.5.x   | Yes       |
+| < 2.5   | No        |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security issue in Motivation ScreenSaver:
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+1. Please open a private security advisory under the repository's **Security** tab on GitHub (or open an issue if the finding is non-sensitive).
+2. Include your OS version (macOS or Windows), the Motivation ScreenSaver version, and steps to reproduce the issue.
+3. We aim to acknowledge reports within a few days and release a fix as soon as it is verified.
