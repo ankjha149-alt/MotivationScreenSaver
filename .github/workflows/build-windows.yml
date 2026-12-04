@@ -40,15 +40,31 @@ jobs:
           name: MotivationScreenSaver-2.5-Windows-x64
           path: windows/MotivationScreenSaver-2.5-Windows-x64.zip
 
-      - name: Publish ZIP to GitHub Release
+      - name: Publish ZIP & Update GitHub Release Notes
         shell: pwsh
         working-directory: windows
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          $notes = @'
+          A little inspiration, right when you need it.
+
+          Enjoy uplifting quotes and small line drawings while you take a break. Choose any system font (or auto-rotate fonts per quote), set how often quotes change, add your own custom quotes, and toggle movie and anime attributions.
+
+          ### macOS (Apple Silicon, macOS 11+)
+          1. Download and unzip **MotivationScreenSaver-2.5-AppleSilicon.zip**.
+          2. Move `MotivationScreenSaver.saver` into `~/Library/Screen Savers`.
+          3. Open **System Settings > Screen Saver**, select **Motivation ScreenSaver**, and click **Options** to personalize it. *(macOS may ask you to confirm it the first time.)*
+
+          ### Windows (Windows 10 / 11, 64-bit)
+          1. Download and unzip **MotivationScreenSaver-2.5-Windows-x64.zip**.
+          2. Right-click `MotivationScreenSaver.scr` and choose **Install**.
+          3. Click **Settings...** in Windows Screen Saver Settings to customize (or double-click the `.scr` file to preview fullscreen).
+          '@
           $tag = gh release list --limit 1 --json tagName --jq '.[0].tagName'
           if ($tag) {
             gh release upload $tag MotivationScreenSaver-2.5-Windows-x64.zip --clobber
+            gh release edit $tag --notes $notes
           } else {
-            gh release create v2.5 MotivationScreenSaver-2.5-Windows-x64.zip --title "Motivation ScreenSaver 2.5" --notes "Available for macOS (Apple Silicon) and Windows 10/11 (64-bit)."
+            gh release create v2.5 MotivationScreenSaver-2.5-Windows-x64.zip --title "A Little Inspiration — 2.5" --notes $notes
           }
